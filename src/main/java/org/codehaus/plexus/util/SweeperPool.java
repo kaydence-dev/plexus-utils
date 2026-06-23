@@ -228,7 +228,7 @@ public class SweeperPool {
         /**
          *
          */
-        public Sweeper(SweeperPool pool, int sweepInterval) {
+        Sweeper(SweeperPool pool, int sweepInterval) {
             super();
             this.sweepInterval = sweepInterval;
             this.pool = pool;

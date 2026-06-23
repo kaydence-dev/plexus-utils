@@ -16,9 +16,9 @@ package org.codehaus.plexus.util;
  * limitations under the License.
  */
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * <p>PathToolTest class.</p>
@@ -27,14 +27,14 @@ import static org.junit.Assert.assertEquals;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class PathToolTest {
+class PathToolTest {
     /**
      * <p>testGetRelativePath.</p>
      *
      * @throws java.lang.Exception
      */
     @Test
-    public void testGetRelativePath() throws Exception {
+    protected void testGetRelativePath() throws Exception {
         assertEquals(PathTool.getRelativePath(null, null), "");
         assertEquals(PathTool.getRelativePath(null, "/usr/local/java/bin"), "");
         assertEquals(PathTool.getRelativePath("/usr/local/", null), "");
@@ -49,7 +49,7 @@ public class PathToolTest {
      * @throws java.lang.Exception
      */
     @Test
-    public void testGetDirectoryComponent() throws Exception {
+    protected void testGetDirectoryComponent() throws Exception {
         assertEquals(PathTool.getDirectoryComponent(null), "");
         assertEquals(PathTool.getDirectoryComponent("/usr/local/java/bin"), "/usr/local/java");
         assertEquals(PathTool.getDirectoryComponent("/usr/local/java/bin/"), "/usr/local/java/bin");
@@ -62,7 +62,7 @@ public class PathToolTest {
      * @throws java.lang.Exception
      */
     @Test
-    public void testCalculateLink() throws Exception {
+    protected void testCalculateLink() throws Exception {
         assertEquals(PathTool.calculateLink("/index.html", "../.."), "../../index.html");
         assertEquals(
                 PathTool.calculateLink("http://plexus.codehaus.org/plexus-utils/index.html", "../.."),
@@ -82,7 +82,7 @@ public class PathToolTest {
      * @throws java.lang.Exception
      */
     @Test
-    public void testGetRelativeWebPath() throws Exception {
+    protected void testGetRelativeWebPath() throws Exception {
         assertEquals(PathTool.getRelativeWebPath(null, null), "");
         assertEquals(PathTool.getRelativeWebPath(null, "http://plexus.codehaus.org/"), "");
         assertEquals(PathTool.getRelativeWebPath("http://plexus.codehaus.org/", null), "");
@@ -102,7 +102,7 @@ public class PathToolTest {
      * @throws java.lang.Exception
      */
     @Test
-    public void testGetRelativeFilePath() throws Exception {
+    protected void testGetRelativeFilePath() throws Exception {
         if (Os.isFamily(Os.FAMILY_WINDOWS)) {
             assertEquals(PathTool.getRelativeFilePath(null, null), "");
             assertEquals(PathTool.getRelativeFilePath(null, "c:\\tools\\java\\bin"), "");
