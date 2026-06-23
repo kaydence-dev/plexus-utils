@@ -16,7 +16,7 @@ package org.codehaus.plexus.util;
  * limitations under the License.
  */
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * <p>PerfTest class.</p>
@@ -25,7 +25,7 @@ import org.junit.Test;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class PerfTest {
+class PerfTest {
     String src = "012345578901234556789012345678901234456789012345678901234567890";
 
     private final int oops = 100;
@@ -34,7 +34,7 @@ public class PerfTest {
      * <p>testSubString.</p>
      */
     @Test
-    public void testSubString() {
+    protected void testSubString() {
         StringBuilder res = new StringBuilder();
         int len = src.length();
         for (int cnt = 0; cnt < oops; cnt++) {
@@ -50,7 +50,7 @@ public class PerfTest {
      * <p>testResDir.</p>
      */
     @Test
-    public void testResDir() {
+    protected void testResDir() {
         StringBuilder res = new StringBuilder();
         int len = src.length();
         for (int cnt = 0; cnt < oops; cnt++) {

@@ -16,12 +16,12 @@ package org.codehaus.plexus.util;
  * limitations under the License.
  */
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertArrayEquals;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * <p>MatchPatternTest class.</p>
@@ -30,12 +30,12 @@ import static org.junit.Assert.assertTrue;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class MatchPatternTest {
+class MatchPatternTest {
     /**
      * <p>testGetSource</p>
      */
     @Test
-    public void testGetSource() {
+    protected void testGetSource() {
         MatchPattern mp = MatchPattern.fromString("ABC*");
         assertEquals("ABC*", mp.getSource());
         mp = MatchPattern.fromString("%ant[some/ABC*]");
@@ -50,7 +50,7 @@ public class MatchPatternTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMatchPath() throws Exception {
+    protected void testMatchPath() throws Exception {
         MatchPattern mp = MatchPattern.fromString("ABC*");
         assertTrue(mp.matchPath("ABCD", true));
     }
@@ -61,7 +61,7 @@ public class MatchPatternTest {
      * @see <a href="https://github.com/codehaus-plexus/plexus-utils/issues/63">Issue #63</a>
      */
     @Test
-    public void testMatchPatternStart() {
+    protected void testMatchPatternStart() {
         MatchPattern mp = MatchPattern.fromString("ABC*");
 
         assertTrue(mp.matchPatternStart("ABCD", true));
@@ -78,7 +78,7 @@ public class MatchPatternTest {
      * <p>testTokenizePathToString.</p>
      */
     @Test
-    public void testTokenizePathToString() {
+    protected void testTokenizePathToString() {
         String[] expected = {"hello", "world"};
         String[] actual = MatchPattern.tokenizePathToString("hello/world", "/");
         assertArrayEquals(expected, actual);

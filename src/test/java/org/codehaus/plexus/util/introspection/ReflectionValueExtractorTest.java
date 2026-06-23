@@ -21,13 +21,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * <p>ReflectionValueExtractorTest class.</p>
@@ -36,7 +36,7 @@ import static org.junit.Assert.assertTrue;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class ReflectionValueExtractorTest {
+class ReflectionValueExtractorTest {
     private Project project;
 
     /**
@@ -44,8 +44,8 @@ public class ReflectionValueExtractorTest {
      *
      * @throws java.lang.Exception if any.
      */
-    @Before
-    public void setUp() throws Exception {
+    @BeforeEach
+    protected void setUp() throws Exception {
         Dependency dependency1 = new Dependency();
         dependency1.setArtifactId("dep1");
         Dependency dependency2 = new Dependency();
@@ -75,7 +75,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testValueExtraction() throws Exception {
+    protected void testValueExtraction() throws Exception {
         // ----------------------------------------------------------------------
         // Top level values
         // ----------------------------------------------------------------------
@@ -160,7 +160,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testValueExtractorWithAInvalidExpression() throws Exception {
+    protected void testValueExtractorWithAInvalidExpression() throws Exception {
         assertNull(ReflectionValueExtractor.evaluate("project.foo", project));
         assertNull(ReflectionValueExtractor.evaluate("project.dependencies[10]", project));
         assertNull(ReflectionValueExtractor.evaluate("project.dependencies[0].foo", project));
@@ -172,7 +172,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMappedDottedKey() throws Exception {
+    protected void testMappedDottedKey() throws Exception {
         Map<String, String> map = new HashMap<String, String>();
         map.put("a.b", "a.b-value");
 
@@ -185,7 +185,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testIndexedMapped() throws Exception {
+    protected void testIndexedMapped() throws Exception {
         Map<Object, Object> map = new HashMap<Object, Object>();
         map.put("a", "a-value");
         List<Object> list = new ArrayList<Object>();
@@ -200,7 +200,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMappedIndexed() throws Exception {
+    protected void testMappedIndexed() throws Exception {
         List<Object> list = new ArrayList<Object>();
         list.add("a-value");
         Map<Object, Object> map = new HashMap<Object, Object>();
@@ -214,7 +214,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMappedMissingDot() throws Exception {
+    protected void testMappedMissingDot() throws Exception {
         Map<Object, Object> map = new HashMap<Object, Object>();
         map.put("a", new ValueHolder("a-value"));
         assertNull(ReflectionValueExtractor.evaluate("h.value(a)value", new ValueHolder(map)));
@@ -226,7 +226,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testIndexedMissingDot() throws Exception {
+    protected void testIndexedMissingDot() throws Exception {
         List<Object> list = new ArrayList<Object>();
         list.add(new ValueHolder("a-value"));
         assertNull(ReflectionValueExtractor.evaluate("h.value[0]value", new ValueHolder(list)));
@@ -238,7 +238,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testDotDot() throws Exception {
+    protected void testDotDot() throws Exception {
         assertNull(ReflectionValueExtractor.evaluate("h..value", new ValueHolder("value")));
     }
 
@@ -248,7 +248,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testBadIndexedSyntax() throws Exception {
+    protected void testBadIndexedSyntax() throws Exception {
         List<Object> list = new ArrayList<Object>();
         list.add("a-value");
         Object value = new ValueHolder(list);
@@ -267,7 +267,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testBadMappedSyntax() throws Exception {
+    protected void testBadMappedSyntax() throws Exception {
         Map<Object, Object> map = new HashMap<Object, Object>();
         map.put("a", "a-value");
         Object value = new ValueHolder(map);
@@ -284,7 +284,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testIllegalIndexedType() throws Exception {
+    protected void testIllegalIndexedType() throws Exception {
         try {
             ReflectionValueExtractor.evaluate("h.value[1]", new ValueHolder("string"));
         } catch (Exception e) {
@@ -298,7 +298,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testIllegalMappedType() throws Exception {
+    protected void testIllegalMappedType() throws Exception {
         try {
             ReflectionValueExtractor.evaluate("h.value(key)", new ValueHolder("string"));
         } catch (Exception e) {
@@ -312,7 +312,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testTrimRootToken() throws Exception {
+    protected void testTrimRootToken() throws Exception {
         assertNull(ReflectionValueExtractor.evaluate("project", project, true));
     }
 
@@ -322,7 +322,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testArtifactMap() throws Exception {
+    protected void testArtifactMap() throws Exception {
         assertEquals(
                 "g0",
                 ((Artifact) ReflectionValueExtractor.evaluate("project.artifactMap(g0:a0:c0)", project)).getGroupId());
@@ -555,7 +555,7 @@ public class ReflectionValueExtractorTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testRootPropertyRegression() throws Exception {
+    protected void testRootPropertyRegression() throws Exception {
         Project project = new Project();
         project.setDescription("c:\\\\org\\apache\\test");
         Object evalued = ReflectionValueExtractor.evaluate("description", project);

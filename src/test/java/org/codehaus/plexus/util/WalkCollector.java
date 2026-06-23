@@ -36,7 +36,7 @@ class WalkCollector implements DirectoryWalkListener {
     /**
      * <p>Constructor for WalkCollector.</p>
      */
-    public WalkCollector() {
+    WalkCollector() {
         steps = new ArrayList<File>();
         startCount = 0;
         finishCount = 0;
