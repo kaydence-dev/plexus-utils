@@ -19,9 +19,9 @@ package org.codehaus.plexus.util;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * This is used to test ReflectionUtils for correctness.
@@ -31,7 +31,7 @@ import static org.junit.Assert.assertEquals;
  * @see org.codehaus.plexus.util.ReflectionUtils
  * @since 3.4.0
  */
-public final class ReflectionUtilsTest {
+final class ReflectionUtilsTest {
     public ReflectionUtilsTestClass testClass = new ReflectionUtilsTestClass();
 
     /**
@@ -40,7 +40,7 @@ public final class ReflectionUtilsTest {
      * @throws java.lang.IllegalAccessException if any.
      */
     @Test
-    public void testSimpleVariableAccess() throws IllegalAccessException {
+    protected void testSimpleVariableAccess() throws IllegalAccessException {
         assertEquals("woohoo", (String) ReflectionUtils.getValueIncludingSuperclasses("myString", testClass));
     }
 
@@ -50,7 +50,7 @@ public final class ReflectionUtilsTest {
      * @throws java.lang.IllegalAccessException if any.
      */
     @Test
-    public void testComplexVariableAccess() throws IllegalAccessException {
+    protected void testComplexVariableAccess() throws IllegalAccessException {
         Map<String, Object> map = ReflectionUtils.getVariablesAndValuesIncludingSuperclasses(testClass);
 
         Map myMap = (Map) map.get("myMap");
@@ -65,7 +65,7 @@ public final class ReflectionUtilsTest {
      * @throws java.lang.IllegalAccessException if any.
      */
     @Test
-    public void testSuperClassVariableAccess() throws IllegalAccessException {
+    protected void testSuperClassVariableAccess() throws IllegalAccessException {
         assertEquals("super-duper", (String) ReflectionUtils.getValueIncludingSuperclasses("mySuperString", testClass));
     }
 
@@ -75,7 +75,7 @@ public final class ReflectionUtilsTest {
      * @throws java.lang.IllegalAccessException if any.
      */
     @Test
-    public void testSettingVariableValue() throws IllegalAccessException {
+    protected void testSettingVariableValue() throws IllegalAccessException {
         ReflectionUtils.setVariableValueInObject(testClass, "mySettableString", "mySetString");
 
         assertEquals(
@@ -95,7 +95,7 @@ public final class ReflectionUtilsTest {
 
         private Map<String, String> myMap = new HashMap<String, String>();
 
-        public ReflectionUtilsTestClass() {
+        ReflectionUtilsTestClass() {
             myMap.put("myKey", "myValue");
             myMap.put("myOtherKey", "myOtherValue");
         }
