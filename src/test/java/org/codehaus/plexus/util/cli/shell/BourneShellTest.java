@@ -21,10 +21,10 @@ import java.util.List;
 
 import org.codehaus.plexus.util.StringUtils;
 import org.codehaus.plexus.util.cli.Commandline;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * <p>BourneShellTest class.</p>
@@ -33,7 +33,7 @@ import static org.junit.Assert.assertTrue;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class BourneShellTest {
+class BourneShellTest {
 
     /**
      * <p>newShell.</p>
@@ -48,7 +48,7 @@ public class BourneShellTest {
      * <p>testQuoteWorkingDirectoryAndExecutable.</p>
      */
     @Test
-    public void testQuoteWorkingDirectoryAndExecutable() {
+    protected void testQuoteWorkingDirectoryAndExecutable() {
         Shell sh = newShell();
 
         sh.setWorkingDirectory("/usr/local/bin");
@@ -64,7 +64,7 @@ public class BourneShellTest {
      * <p>testQuoteWorkingDirectoryAndExecutable_WDPathWithSingleQuotes.</p>
      */
     @Test
-    public void testQuoteWorkingDirectoryAndExecutable_WDPathWithSingleQuotes() {
+    protected void testQuoteWorkingDirectoryAndExecutable_WDPathWithSingleQuotes() {
         Shell sh = newShell();
 
         sh.setWorkingDirectory("/usr/local/'something else'");
@@ -80,7 +80,7 @@ public class BourneShellTest {
      * <p>testQuoteWorkingDirectoryAndExecutable_WDPathWithSingleQuotes_BackslashFileSep.</p>
      */
     @Test
-    public void testQuoteWorkingDirectoryAndExecutable_WDPathWithSingleQuotes_BackslashFileSep() {
+    protected void testQuoteWorkingDirectoryAndExecutable_WDPathWithSingleQuotes_BackslashFileSep() {
         Shell sh = newShell();
 
         sh.setWorkingDirectory("\\usr\\local\\'something else'");
@@ -96,7 +96,7 @@ public class BourneShellTest {
      * <p>testPreserveSingleQuotesOnArgument.</p>
      */
     @Test
-    public void testPreserveSingleQuotesOnArgument() {
+    protected void testPreserveSingleQuotesOnArgument() {
         Shell sh = newShell();
 
         sh.setWorkingDirectory("/usr/bin");
@@ -115,7 +115,7 @@ public class BourneShellTest {
      * <p>testAddSingleQuotesOnArgumentWithSpaces.</p>
      */
     @Test
-    public void testAddSingleQuotesOnArgumentWithSpaces() {
+    protected void testAddSingleQuotesOnArgumentWithSpaces() {
         Shell sh = newShell();
 
         sh.setWorkingDirectory("/usr/bin");
@@ -134,7 +134,7 @@ public class BourneShellTest {
      * <p>testEscapeSingleQuotesOnArgument.</p>
      */
     @Test
-    public void testEscapeSingleQuotesOnArgument() {
+    protected void testEscapeSingleQuotesOnArgument() {
         Shell sh = newShell();
 
         sh.setWorkingDirectory("/usr/bin");
@@ -154,7 +154,7 @@ public class BourneShellTest {
      * <p>testArgumentsWithsemicolon.</p>
      */
     @Test
-    public void testArgumentsWithsemicolon() {
+    protected void testArgumentsWithsemicolon() {
 
         System.out.println("---- semi colon tests ----");
 
@@ -215,7 +215,7 @@ public class BourneShellTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testBourneShellQuotingCharacters() throws Exception {
+    protected void testBourneShellQuotingCharacters() throws Exception {
         // { ' ', '$', ';', '&', '|', '<', '>', '*', '?', '(', ')' };
         // test with values http://steve-parker.org/sh/bourne.shtml Appendix B - Meta-characters and Reserved Words
         Commandline commandline = new Commandline(newShell());

@@ -18,11 +18,11 @@ package org.codehaus.plexus.util;
 
 import java.util.Iterator;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Test Case for Os
@@ -31,12 +31,12 @@ import static org.junit.Assert.assertTrue;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class OsTest {
+class OsTest {
     /**
      * <p>testUndefinedFamily.</p>
      */
     @Test
-    public void testUndefinedFamily() {
+    protected void testUndefinedFamily() {
         assertFalse(Os.isFamily("bogus family"));
     }
 
@@ -44,7 +44,7 @@ public class OsTest {
      * <p>testOs.</p>
      */
     @Test
-    public void testOs() {
+    protected void testOs() {
         Iterator<String> iter = Os.getValidFamilies().iterator();
         String currentFamily = null;
         String notCurrentFamily = null;
@@ -86,7 +86,7 @@ public class OsTest {
      * <p>testValidList.</p>
      */
     @Test
-    public void testValidList() {
+    protected void testValidList() {
         assertTrue(Os.isValidFamily("dos"));
 
         assertFalse(Os.isValidFamily(""));

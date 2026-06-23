@@ -27,12 +27,12 @@ import java.nio.file.Paths;
 
 import org.codehaus.plexus.util.IOUtil;
 import org.codehaus.plexus.util.ReaderFactory;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * <p>MXParserTest class.</p>
@@ -41,14 +41,14 @@ import static org.junit.Assert.fail;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class MXParserTest {
+class MXParserTest {
     /**
      * <p>testHexadecimalEntities.</p>
      *
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testHexadecimalEntities() throws Exception {
+    protected void testHexadecimalEntities() throws Exception {
         MXParser parser = new MXParser();
 
         parser.defineEntityReplacementText("test", "replacement");
@@ -72,7 +72,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testDecimalEntities() throws Exception {
+    protected void testDecimalEntities() throws Exception {
         MXParser parser = new MXParser();
 
         parser.defineEntityReplacementText("test", "replacement");
@@ -96,7 +96,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testPredefinedEntities() throws Exception {
+    protected void testPredefinedEntities() throws Exception {
         MXParser parser = new MXParser();
 
         parser.defineEntityReplacementText("test", "replacement");
@@ -121,7 +121,7 @@ public class MXParserTest {
      * @throws java.io.IOException if any.
      */
     @Test
-    public void testEntityReplacementMap() throws XmlPullParserException, IOException {
+    protected void testEntityReplacementMap() throws XmlPullParserException, IOException {
         EntityReplacementMap erm = new EntityReplacementMap(new String[][] {{"abc", "CDE"}, {"EFG", "HIJ"}});
         MXParser parser = new MXParser(erm);
 
@@ -140,7 +140,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testCustomEntities() throws Exception {
+    protected void testCustomEntities() throws Exception {
         MXParser parser = new MXParser();
 
         String input = "<root>&myentity;</root>";
@@ -168,7 +168,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testUnicodeEntities() throws Exception {
+    protected void testUnicodeEntities() throws Exception {
         MXParser parser = new MXParser();
         String input = "<root>&#x1d7ed;</root>";
         parser.setInput(new StringReader(input));
@@ -194,7 +194,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testInvalidCharacterReferenceHexa() throws Exception {
+    protected void testInvalidCharacterReferenceHexa() throws Exception {
         MXParser parser = new MXParser();
         String input = "<root>&#x110000;</root>";
         parser.setInput(new StringReader(input));
@@ -214,7 +214,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testValidCharacterReferenceHexa() throws Exception {
+    protected void testValidCharacterReferenceHexa() throws Exception {
         MXParser parser = new MXParser();
         String input =
                 "<root>&#x9;&#xA;&#xD;&#x20;&#x200;&#xD7FF;&#xE000;&#xFFA2;&#xFFFD;&#x10000;&#x10FFFD;&#x10FFFF;</root>";
@@ -258,7 +258,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testInvalidCharacterReferenceDecimal() throws Exception {
+    protected void testInvalidCharacterReferenceDecimal() throws Exception {
         MXParser parser = new MXParser();
         String input = "<root>&#1114112;</root>";
         parser.setInput(new StringReader(input));
@@ -278,7 +278,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testValidCharacterReferenceDecimal() throws Exception {
+    protected void testValidCharacterReferenceDecimal() throws Exception {
         MXParser parser = new MXParser();
         String input =
                 "<root>&#9;&#10;&#13;&#32;&#512;&#55295;&#57344;&#65442;&#65533;&#65536;&#1114109;&#1114111;</root>";
@@ -322,7 +322,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testParserPosition() throws Exception {
+    protected void testParserPosition() throws Exception {
         String input =
                 "<?xml version=\"1.0\" encoding=\"UTF-8\"?><!-- A --> \n <!-- B --><test>\tnnn</test>\n<!-- C\nC -->";
 
@@ -350,7 +350,7 @@ public class MXParserTest {
     }
 
     @Test
-    public void testProcessingInstruction() throws Exception {
+    protected void testProcessingInstruction() throws Exception {
         String input = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><test>nnn</test>";
 
         MXParser parser = new MXParser();
@@ -368,7 +368,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testProcessingInstructionsContainingXml() throws Exception {
+    protected void testProcessingInstructionsContainingXml() throws Exception {
         StringBuffer sb = new StringBuffer();
 
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
@@ -396,7 +396,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMalformedProcessingInstructionsContainingXmlNoClosingQuestionMark() throws Exception {
+    protected void testMalformedProcessingInstructionsContainingXmlNoClosingQuestionMark() throws Exception {
         StringBuffer sb = new StringBuffer();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
         sb.append("<project />\n");
@@ -423,7 +423,7 @@ public class MXParserTest {
     }
 
     @Test
-    public void testSubsequentProcessingInstructionShort() throws Exception {
+    protected void testSubsequentProcessingInstructionShort() throws Exception {
         StringBuffer sb = new StringBuffer();
 
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
@@ -448,7 +448,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testSubsequentProcessingInstructionMoreThan8k() throws Exception {
+    protected void testSubsequentProcessingInstructionMoreThan8k() throws Exception {
         StringBuffer sb = new StringBuffer();
 
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
@@ -492,7 +492,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testLargeText_NoOverflow() throws Exception {
+    protected void testLargeText_NoOverflow() throws Exception {
         StringBuffer sb = new StringBuffer();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
         sb.append("<largetextblock>");
@@ -517,7 +517,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMalformedProcessingInstructionAfterTag() throws Exception {
+    protected void testMalformedProcessingInstructionAfterTag() throws Exception {
         MXParser parser = new MXParser();
 
         String input = "<project /><?>";
@@ -543,7 +543,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMalformedProcessingInstructionBeforeTag() throws Exception {
+    protected void testMalformedProcessingInstructionBeforeTag() throws Exception {
         MXParser parser = new MXParser();
 
         String input = "<?><project />";
@@ -569,7 +569,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMalformedProcessingInstructionSpaceBeforeName() throws Exception {
+    protected void testMalformedProcessingInstructionSpaceBeforeName() throws Exception {
         MXParser parser = new MXParser();
 
         StringBuilder sb = new StringBuilder();
@@ -599,7 +599,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMalformedProcessingInstructionNoClosingQuestionMark() throws Exception {
+    protected void testMalformedProcessingInstructionNoClosingQuestionMark() throws Exception {
         MXParser parser = new MXParser();
 
         StringBuilder sb = new StringBuilder();
@@ -628,7 +628,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testSubsequentMalformedProcessingInstructionNoClosingQuestionMark() throws Exception {
+    protected void testSubsequentMalformedProcessingInstructionNoClosingQuestionMark() throws Exception {
         MXParser parser = new MXParser();
 
         StringBuilder sb = new StringBuilder();
@@ -657,7 +657,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testSubsequentAbortedProcessingInstruction() throws Exception {
+    protected void testSubsequentAbortedProcessingInstruction() throws Exception {
         MXParser parser = new MXParser();
         StringBuilder sb = new StringBuilder();
         sb.append("<project />");
@@ -679,7 +679,7 @@ public class MXParserTest {
     }
 
     @Test
-    public void testSubsequentAbortedComment() throws Exception {
+    protected void testSubsequentAbortedComment() throws Exception {
         MXParser parser = new MXParser();
         StringBuilder sb = new StringBuilder();
         sb.append("<project />");
@@ -700,7 +700,7 @@ public class MXParserTest {
     }
 
     @Test
-    public void testMalformedXMLRootElement() throws Exception {
+    protected void testMalformedXMLRootElement() throws Exception {
         String input = "<Y";
 
         MXParser parser = new MXParser();
@@ -721,7 +721,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMalformedXMLRootElement2() throws Exception {
+    protected void testMalformedXMLRootElement2() throws Exception {
         String input = "<hello";
 
         MXParser parser = new MXParser();
@@ -742,7 +742,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMalformedXMLRootElement3() throws Exception {
+    protected void testMalformedXMLRootElement3() throws Exception {
         String input = "<hello><how";
 
         MXParser parser = new MXParser();
@@ -764,7 +764,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMalformedXMLRootElement4() throws Exception {
+    protected void testMalformedXMLRootElement4() throws Exception {
         String input = "<hello>some text<how";
 
         MXParser parser = new MXParser();
@@ -788,7 +788,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testMalformedXMLRootElement5() throws Exception {
+    protected void testMalformedXMLRootElement5() throws Exception {
         String input = "<hello>some text</hello";
 
         MXParser parser = new MXParser();
@@ -813,7 +813,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testXMLDeclVersionOnly() throws Exception {
+    protected void testXMLDeclVersionOnly() throws Exception {
         String input = "<?xml version='1.0'?><hello/>";
 
         MXParser parser = new MXParser();
@@ -834,7 +834,7 @@ public class MXParserTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testXMLDeclVersionEncodingStandaloneNoSpace() throws Exception {
+    protected void testXMLDeclVersionEncodingStandaloneNoSpace() throws Exception {
         String input = "<?xml version='1.0' encoding='ASCII'standalone='yes'?><hello/>";
 
         MXParser parser = new MXParser();
@@ -855,7 +855,7 @@ public class MXParserTest {
      * @since 3.4.1
      */
     @Test
-    public void testEncodingISO_8859_1setInputReader() throws IOException {
+    protected void testEncodingISO_8859_1setInputReader() throws IOException {
         try (Reader reader =
                 ReaderFactory.newXmlReader(new File("src/test/resources/xml", "test-encoding-ISO-8859-1.xml"))) {
             MXParser parser = new MXParser();
@@ -876,7 +876,7 @@ public class MXParserTest {
      * @since 3.4.1
      */
     @Test
-    public void testEncodingISO_8859_1_setInputStream() throws IOException {
+    protected void testEncodingISO_8859_1_setInputStream() throws IOException {
         try (InputStream input =
                 Files.newInputStream(Paths.get("src/test/resources/xml", "test-encoding-ISO-8859-1.xml"))) {
             MXParser parser = new MXParser();
@@ -890,8 +890,8 @@ public class MXParserTest {
     }
 
     private static void assertPosition(int row, int col, MXParser parser) {
-        assertEquals("Current line", row, parser.getLineNumber());
-        assertEquals("Current column", col, parser.getColumnNumber());
+        assertEquals(row, parser.getLineNumber(), "Current line");
+        assertEquals(col, parser.getColumnNumber(), "Current column");
     }
 
     /**
@@ -904,7 +904,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testEncodingISO_8859_1setStringReader() throws IOException {
+    protected void testEncodingISO_8859_1setStringReader() throws IOException {
         try (Reader reader =
                 ReaderFactory.newXmlReader(new File("src/test/resources/xml", "test-encoding-ISO-8859-1.xml"))) {
             MXParser parser = new MXParser();
@@ -930,7 +930,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testCustomEntityNotFoundInText() throws Exception {
+    protected void testCustomEntityNotFoundInText() throws Exception {
         MXParser parser = new MXParser();
 
         String input = "<root>&otherentity;</root>";
@@ -963,7 +963,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testCustomEntityNotFoundInTextTokenize() throws Exception {
+    protected void testCustomEntityNotFoundInTextTokenize() throws Exception {
         MXParser parser = new MXParser();
 
         String input = "<root>&otherentity;</root>";
@@ -991,7 +991,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testCustomEntityNotFoundInAttr() throws Exception {
+    protected void testCustomEntityNotFoundInAttr() throws Exception {
         MXParser parser = new MXParser();
 
         String input = "<root name=\"&otherentity;\">sometext</root>";
@@ -1024,7 +1024,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testCustomEntityNotFoundInAttrTokenize() throws Exception {
+    protected void testCustomEntityNotFoundInAttrTokenize() throws Exception {
         MXParser parser = new MXParser();
 
         String input = "<root name=\"&otherentity;\">sometext</root>";
@@ -1057,7 +1057,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testDocdeclTextWithEntitiesUnix() throws IOException {
+    protected void testDocdeclTextWithEntitiesUnix() throws IOException {
         testDocdeclTextWithEntities("test-entities-UNIX.xml");
     }
 
@@ -1073,7 +1073,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testDocdeclTextWithEntitiesDOS() throws IOException {
+    protected void testDocdeclTextWithEntitiesDOS() throws IOException {
         testDocdeclTextWithEntities("test-entities-DOS.xml");
     }
 
@@ -1110,7 +1110,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testDocdeclTextWithEntitiesInAttributesUnix() throws IOException {
+    protected void testDocdeclTextWithEntitiesInAttributesUnix() throws IOException {
         testDocdeclTextWithEntitiesInAttributes("test-entities-in-attr-UNIX.xml");
     }
 
@@ -1126,7 +1126,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testDocdeclTextWithEntitiesInAttributesDOS() throws IOException {
+    protected void testDocdeclTextWithEntitiesInAttributesDOS() throws IOException {
         testDocdeclTextWithEntitiesInAttributes("test-entities-in-attr-DOS.xml");
     }
 
@@ -1181,7 +1181,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testEntityRefTextUnix() throws IOException {
+    protected void testEntityRefTextUnix() throws IOException {
         testEntityRefText("\n");
     }
 
@@ -1195,7 +1195,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testEntityRefTextDOS() throws IOException {
+    protected void testEntityRefTextDOS() throws IOException {
         testEntityRefText("\r\n");
     }
 
@@ -1260,7 +1260,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testEntityReplacement() throws IOException {
+    protected void testEntityReplacement() throws IOException {
         String input = "<p><!-- a pagebreak: --><!-- PB -->&#160;&nbsp;<unknown /></p>";
 
         try {
@@ -1303,7 +1303,7 @@ public class MXParserTest {
      * @since 3.4.2
      */
     @Test
-    public void testReplacementInPCArrayWithShorterCharArray() throws IOException {
+    protected void testReplacementInPCArrayWithShorterCharArray() throws IOException {
         String input = "<!DOCTYPE test [<!ENTITY foo \"&#x159;\"><!ENTITY tritPos  \"&#x1d7ed;\">]>"
                 + "<section name=\"&amp;&foo;&tritPos;\"><p>&amp;&foo;&tritPos;</p></section>";
 
@@ -1346,7 +1346,7 @@ public class MXParserTest {
      * Ensures emoji can be parsed correctly
      */
     @Test
-    public void testUnicode() throws IOException {
+    protected void testUnicode() throws IOException {
         String input = "<project><!--ALL TEH BOMS!  \uD83D\uDCA3  --></project>";
 
         try {

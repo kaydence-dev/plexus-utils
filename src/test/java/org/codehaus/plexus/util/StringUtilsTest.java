@@ -19,11 +19,11 @@ package org.codehaus.plexus.util;
 import java.util.Arrays;
 import java.util.Locale;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Test string utils.
@@ -32,13 +32,13 @@ import static org.junit.Assert.assertTrue;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class StringUtilsTest {
+class StringUtilsTest {
 
     /**
      * <p>testIsEmpty.</p>
      */
     @Test
-    public void testIsEmpty() {
+    protected void testIsEmpty() {
         assertEquals(true, StringUtils.isEmpty(null));
         assertEquals(true, StringUtils.isEmpty(""));
         assertEquals(false, StringUtils.isEmpty(" "));
@@ -50,7 +50,7 @@ public class StringUtilsTest {
      * <p>testIsNotEmpty.</p>
      */
     @Test
-    public void testIsNotEmpty() {
+    protected void testIsNotEmpty() {
         assertEquals(false, StringUtils.isNotEmpty(null));
         assertEquals(false, StringUtils.isNotEmpty(""));
         assertEquals(true, StringUtils.isNotEmpty(" "));
@@ -59,7 +59,7 @@ public class StringUtilsTest {
     }
 
     @Test
-    public void testIsNotEmptyNegatesIsEmpty() {
+    protected void testIsNotEmptyNegatesIsEmpty() {
         assertEquals(!StringUtils.isEmpty(null), StringUtils.isNotEmpty(null));
         assertEquals(!StringUtils.isEmpty(""), StringUtils.isNotEmpty(""));
         assertEquals(!StringUtils.isEmpty(" "), StringUtils.isNotEmpty(" "));
@@ -71,7 +71,7 @@ public class StringUtilsTest {
      * <p>testIsBlank.</p>
      */
     @Test
-    public void testIsBlank() {
+    protected void testIsBlank() {
         assertEquals(true, StringUtils.isBlank(null));
         assertEquals(true, StringUtils.isBlank(""));
         assertEquals(true, StringUtils.isBlank(" \t\r\n"));
@@ -83,7 +83,7 @@ public class StringUtilsTest {
      * <p>testIsNotBlank.</p>
      */
     @Test
-    public void testIsNotBlank() {
+    protected void testIsNotBlank() {
         assertEquals(false, StringUtils.isNotBlank(null));
         assertEquals(false, StringUtils.isNotBlank(""));
         assertEquals(false, StringUtils.isNotBlank(" \t\r\n"));
@@ -95,7 +95,7 @@ public class StringUtilsTest {
      * <p>testCapitalizeFirstLetter.</p>
      */
     @Test
-    public void testCapitalizeFirstLetter() {
+    protected void testCapitalizeFirstLetter() {
         assertEquals("Id", StringUtils.capitalizeFirstLetter("id"));
         assertEquals("Id", StringUtils.capitalizeFirstLetter("Id"));
     }
@@ -104,7 +104,7 @@ public class StringUtilsTest {
      * <p>testCapitalizeFirstLetterTurkish.</p>
      */
     @Test
-    public void testCapitalizeFirstLetterTurkish() {
+    protected void testCapitalizeFirstLetterTurkish() {
         Locale l = Locale.getDefault();
         Locale.setDefault(new Locale("tr"));
         assertEquals("Id", StringUtils.capitalizeFirstLetter("id"));
@@ -116,7 +116,7 @@ public class StringUtilsTest {
      * <p>testLowerCaseFirstLetter.</p>
      */
     @Test
-    public void testLowerCaseFirstLetter() {
+    protected void testLowerCaseFirstLetter() {
         assertEquals("id", StringUtils.lowercaseFirstLetter("id"));
         assertEquals("id", StringUtils.lowercaseFirstLetter("Id"));
     }
@@ -125,7 +125,7 @@ public class StringUtilsTest {
      * <p>testLowerCaseFirstLetterTurkish.</p>
      */
     @Test
-    public void testLowerCaseFirstLetterTurkish() {
+    protected void testLowerCaseFirstLetterTurkish() {
         Locale l = Locale.getDefault();
         Locale.setDefault(new Locale("tr"));
         assertEquals("id", StringUtils.lowercaseFirstLetter("id"));
@@ -137,7 +137,7 @@ public class StringUtilsTest {
      * <p>testRemoveAndHump.</p>
      */
     @Test
-    public void testRemoveAndHump() {
+    protected void testRemoveAndHump() {
         assertEquals("Id", StringUtils.removeAndHump("id", "-"));
         assertEquals("SomeId", StringUtils.removeAndHump("some-id", "-"));
     }
@@ -146,7 +146,7 @@ public class StringUtilsTest {
      * <p>testRemoveAndHumpTurkish.</p>
      */
     @Test
-    public void testRemoveAndHumpTurkish() {
+    protected void testRemoveAndHumpTurkish() {
         Locale l = Locale.getDefault();
         Locale.setDefault(new Locale("tr"));
         assertEquals("Id", StringUtils.removeAndHump("id", "-"));
@@ -158,7 +158,7 @@ public class StringUtilsTest {
      * <p>testQuote_EscapeEmbeddedSingleQuotes.</p>
      */
     @Test
-    public void testQuote_EscapeEmbeddedSingleQuotes() {
+    protected void testQuote_EscapeEmbeddedSingleQuotes() {
         String src = "This \'is a\' test";
         String check = "\'This \\\'is a\\\' test\'";
 
@@ -172,7 +172,7 @@ public class StringUtilsTest {
      * <p>testQuote_EscapeEmbeddedSingleQuotesWithPattern.</p>
      */
     @Test
-    public void testQuote_EscapeEmbeddedSingleQuotesWithPattern() {
+    protected void testQuote_EscapeEmbeddedSingleQuotesWithPattern() {
         String src = "This \'is a\' test";
         String check = "\'This pre'postis apre'post test\'";
 
@@ -186,7 +186,7 @@ public class StringUtilsTest {
      * <p>testQuote_EscapeEmbeddedDoubleQuotesAndSpaces.</p>
      */
     @Test
-    public void testQuote_EscapeEmbeddedDoubleQuotesAndSpaces() {
+    protected void testQuote_EscapeEmbeddedDoubleQuotesAndSpaces() {
         String src = "This \"is a\" test";
         String check = "\'This\\ \\\"is\\ a\\\"\\ test\'";
 
@@ -200,7 +200,7 @@ public class StringUtilsTest {
      * <p>testQuote_DontQuoteIfUnneeded.</p>
      */
     @Test
-    public void testQuote_DontQuoteIfUnneeded() {
+    protected void testQuote_DontQuoteIfUnneeded() {
         String src = "ThisIsATest";
 
         char[] escaped = {'\'', '\"'};
@@ -213,7 +213,7 @@ public class StringUtilsTest {
      * <p>testQuote_WrapWithSingleQuotes.</p>
      */
     @Test
-    public void testQuote_WrapWithSingleQuotes() {
+    protected void testQuote_WrapWithSingleQuotes() {
         String src = "This is a test";
         String check = "\'This is a test\'";
 
@@ -227,7 +227,7 @@ public class StringUtilsTest {
      * <p>testQuote_PreserveExistingQuotes.</p>
      */
     @Test
-    public void testQuote_PreserveExistingQuotes() {
+    protected void testQuote_PreserveExistingQuotes() {
         String src = "\'This is a test\'";
 
         char[] escaped = {'\'', '\"'};
@@ -240,7 +240,7 @@ public class StringUtilsTest {
      * <p>testQuote_WrapExistingQuotesWhenForceIsTrue.</p>
      */
     @Test
-    public void testQuote_WrapExistingQuotesWhenForceIsTrue() {
+    protected void testQuote_WrapExistingQuotesWhenForceIsTrue() {
         String src = "\'This is a test\'";
         String check = "\'\\\'This is a test\\\'\'";
 
@@ -254,7 +254,7 @@ public class StringUtilsTest {
      * <p>testQuote_ShortVersion_SingleQuotesPreserved.</p>
      */
     @Test
-    public void testQuote_ShortVersion_SingleQuotesPreserved() {
+    protected void testQuote_ShortVersion_SingleQuotesPreserved() {
         String src = "\'This is a test\'";
 
         String result = StringUtils.quoteAndEscape(src, '\'');
@@ -266,7 +266,7 @@ public class StringUtilsTest {
      * <p>testSplit.</p>
      */
     @Test
-    public void testSplit() {
+    protected void testSplit() {
         String[] tokens;
 
         tokens = StringUtils.split("", ", ");
@@ -300,7 +300,7 @@ public class StringUtilsTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testRemoveDuplicateWhitespace() throws Exception {
+    protected void testRemoveDuplicateWhitespace() throws Exception {
         String s = "this     is     test   ";
         assertEquals("this is test ", StringUtils.removeDuplicateWhitespace(s));
         s = "this  \r\n   is \n  \r  test   ";
@@ -317,14 +317,14 @@ public class StringUtilsTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testUnifyLineSeparators() throws Exception {
+    protected void testUnifyLineSeparators() throws Exception {
         String s = "this\r\nis\na\r\ntest";
 
         try {
             StringUtils.unifyLineSeparators(s, "abs");
-            assertTrue("Exception NOT catched", false);
+            assertTrue(false, "Exception NOT catched");
         } catch (IllegalArgumentException e) {
-            assertTrue("Exception catched", true);
+            assertTrue(true, "Exception catched");
         }
 
         assertEquals("this\nis\na\ntest", StringUtils.unifyLineSeparators(s, "\n"));

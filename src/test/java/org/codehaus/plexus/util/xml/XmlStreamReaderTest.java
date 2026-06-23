@@ -21,9 +21,10 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.SequenceInputStream;
 
-import junit.framework.ComparisonFailure;
-import junit.framework.TestCase;
 import org.codehaus.plexus.util.IOUtil;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * <p>XmlStreamReaderTest class.</p>
@@ -32,7 +33,7 @@ import org.codehaus.plexus.util.IOUtil;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class XmlStreamReaderTest extends TestCase {
+public class XmlStreamReaderTest {
     /** french */
     private static final String TEXT_LATIN1 = "eacute: \u00E9";
 
@@ -220,7 +221,7 @@ public class XmlStreamReaderTest extends TestCase {
         try {
             checkXmlStreamReader(TEXT_UNICODE, "ISO-8859-2");
             fail("Check should have failed, since some characters are not available in the specified encoding");
-        } catch (ComparisonFailure cf) {
+        } catch (AssertionError cf) {
             // expected failure, since the encoding does not contain some characters
         }
     }

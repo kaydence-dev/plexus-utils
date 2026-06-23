@@ -16,8 +16,6 @@ package org.codehaus.plexus.util;
  * limitations under the License.
  */
 
-import junit.framework.TestCase;
-
 /**
  * <p>StringInputStreamTest class.</p>
  *
@@ -25,7 +23,7 @@ import junit.framework.TestCase;
  * @version $Id: $Id
  * @since 3.4.0
  */
-public class StringInputStreamTest extends TestCase {
+public class StringInputStreamTest {
     /**
      * <p>testFoo.</p>
      */

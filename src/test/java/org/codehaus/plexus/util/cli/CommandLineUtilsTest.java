@@ -21,11 +21,11 @@ import java.util.Locale;
 import java.util.Properties;
 
 import org.codehaus.plexus.util.Os;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * <p>CommandLineUtilsTest class.</p>
@@ -35,13 +35,13 @@ import static org.junit.Assert.fail;
  * @since 3.4.0
  */
 @SuppressWarnings({"JavaDoc", "deprecation"})
-public class CommandLineUtilsTest {
+class CommandLineUtilsTest {
 
     /**
      * <p>testQuoteArguments.</p>
      */
     @Test
-    public void testQuoteArguments() {
+    protected void testQuoteArguments() {
         try {
             String result = CommandLineUtils.quote("Hello");
             System.out.println(result);
@@ -68,7 +68,7 @@ public class CommandLineUtilsTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testGetSystemEnvVarsCaseInsensitive() throws Exception {
+    protected void testGetSystemEnvVarsCaseInsensitive() throws Exception {
         Properties vars = CommandLineUtils.getSystemEnvVars(false);
         for (Object o : vars.keySet()) {
             String variable = (String) o;
@@ -82,7 +82,7 @@ public class CommandLineUtilsTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testGetSystemEnvVarsWindows() throws Exception {
+    protected void testGetSystemEnvVarsWindows() throws Exception {
         if (!Os.isFamily(Os.FAMILY_WINDOWS)) {
             return;
         }
@@ -99,7 +99,7 @@ public class CommandLineUtilsTest {
      * @throws java.lang.Exception if any.
      */
     @Test
-    public void testTranslateCommandline() throws Exception {
+    protected void testTranslateCommandline() throws Exception {
         assertCmdLineArgs(new String[] {}, null);
         assertCmdLineArgs(new String[] {}, "");
 

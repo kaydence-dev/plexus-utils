@@ -10,3 +10,6 @@ bin
 release.properties
 .java-version
 
+
+# graphify knowledge graph (kaydence tooling)
+graphify-out/
